@@ -1,6 +1,22 @@
+# 可取消處理 API 測試
+# 
+# 📌 如何取消請求：
+# 1. 點擊請求下方的 "Send Request" 連結
+# 2. 在請求執行期間，點擊輸出視窗右上角的停止按鈕 (■)
+# 3. 或在執行期間按 Ctrl+C
+# 4. 或按 Esc 鍵
+#
+# 💡 包含兩種處理模式：順序處理和並行處理
+
 @cancellation_token_HostAddress = http://localhost:5097
 
-GET {{cancellation_token_HostAddress}}/weatherforecast/
-Accept: application/json
+### 測試順序處理 (Sequential Processing)
+# ⏱️ 處理時間：10 秒 (每秒一個步驟)
+# 💡 模擬傳統的逐步資料處理，適合測試基本取消功能
+GET {{cancellation_token_HostAddress}}/Processing/sequential
 
-###
+### 測試並行處理 (Parallel Processing) 
+# ⚡ 處理時間：約 4.4 秒 (5 個任務並行執行，不同處理時間)
+# 💡 模擬多任務同時處理，測試並行取消功能
+# 🔄 任務 1: 2.4秒, 任務 2: 2.8秒, 任務 3: 3.2秒, 任務 4: 3.6秒, 任務 5: 4.0秒
+GET {{cancellation_token_HostAddress}}/Processing/parallel

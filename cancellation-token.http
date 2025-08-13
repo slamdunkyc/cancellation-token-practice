@@ -1,0 +1,6 @@
+@cancellation_token_HostAddress = http://localhost:5097
+
+GET {{cancellation_token_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
